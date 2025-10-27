@@ -1,0 +1,656 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Staatliches&display=swap');
+@font-face {
+font-family : 'Staatliches';
+font-style : normal;
+font-weight : 400;
+font-display : swap;
+src : url(https://fonts.gstatic.com/s/staatliches/v13/HI_OiY8KO6hCsQSoAPmtMbec.ttf) format('truetype');
+}
+::-webkit-scrollbar {
+width : 10px;
+}
+::-webkit-scrollbar-track {
+background : #060606;
+}
+::-webkit-scrollbar-thumb {
+background : #ef2d38;
+border : #060606 solid 3px;
+border-radius : 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+background : #c2272f;
+}
+html {
+font-size : 16px;
+font-weight : 400;
+line-height : 1.5;
+}
+@media (max-width: 700px) {
+html {
+font-size : 15.5px;
+}
+}
+@media (max-width: 500px) {
+html {
+font-size : 15px;
+}
+}
+body {
+margin : 0;
+padding : 0;
+font-family : 'Staatliches', sans-serif;
+background-image : url(https://studenti-detem.cz/core/images/background.jpg);
+background-repeat : no-repeat;
+scroll-behavior : smooth;
+--nav-height : 7em;
+}
+#kontakt i {
+color : #ef2d38;
+}
+.auto-grid {
+display : grid;
+grid-template-columns : repeat(auto-fill,minmax(var(--auto-grid-min-size, 18.5rem),1fr));
+gap : var(--auto-grid-gap, 0);
+padding : 0;
+}
+.team {
+width : 900px;
+}
+.oddeleni-vedeni {
+color : #66c430;
+font-size : 2em;
+text-align : left;
+padding-left : 1em;
+}
+.oddeleni-marketing {
+color : #a352af;
+font-size : 2em;
+text-align : left;
+padding-left : 1em;
+}
+.oddeleni-finance {
+color : #eaa81c;
+font-size : 2em;
+text-align : left;
+padding-left : 1em;
+}
+.oddeleni-prodej {
+color : #ef2d38;
+font-size : 2em;
+text-align : left;
+padding-left : 1em;
+}
+.profile {
+display : flex;
+flex-direction : column;
+justify-content : flex-end;
+aspect-ratio : 1/1;
+position : relative;
+padding : 1.5rem;
+color : #ffffff;
+backface-visibility : hidden;
+text-decoration : none;
+overflow : hidden;
+margin : 1.5em;
+border-radius : 1em;
+}
+.profile::before, .profile::after {
+content : "";
+width : 100%;
+height : 100%;
+position : absolute;
+top : 0;
+left : 0;
+}
+.profile::before {
+background : linear-gradient(to top, hsl(0 0% 0% / 0.79) 0%, hsl(0 0% 0% / 0.787) 7.8%, hsl(0 0% 0% / 0.779) 14.4%, hsl(0 0% 0% / 0.765) 20.2%, hsl(0 0% 0% / 0.744) 25.3%, hsl(0 0% 0% / 0.717) 29.9%, hsl(0 0% 0% / 0.683) 34.3%, hsl(0 0% 0% / 0.641) 38.7%, hsl(0 0% 0% / 0.592) 43.3%, hsl(0 0% 0% / 0.534) 48.4%, hsl(0 0% 0% / 0.468) 54.1%, hsl(0 0% 0% / 0.393) 60.6%, hsl(0 0% 0% / 0.31) 68.3%, hsl(0 0% 0% / 0.216) 77.3%, hsl(0 0% 0% / 0.113) 87.7%, hsl(0 0% 0% / 0) 100%);
+transition : opacity 300ms linear;
+}
+.profile::after {
+opacity : 0;
+transition : opacity 300ms linear;
+}
+.profile > * {
+z-index : 1;
+}
+.profile img {
+width : 100%;
+height : 100%;
+position : absolute;
+top : 0;
+left : 0;
+margin : 0;
+z-index : 0;
+object-fit : cover;
+object-position: top;
+filter : grayscale(1);
+transition : filter 200ms ease, transform 250ms linear;
+}
+.profile h2, .profile p {
+transform : translateY(2ex);
+}
+.profile h2 {
+font-size : 1.7rem;
+line-height : 1.2;
+font-weight : 900;
+letter-spacing : 0.03ch;
+transition : transform 300ms ease;
+}
+.profile p {
+font-size : 1.15rem;
+font-weight : 500;
+}
+.role-vedeni {
+background-color: #66c430;
+border-radius: 2em;
+}
+.role-marketing {
+background-color: #a352af;
+border-radius: 2em;
+}
+.role-finance {
+background-color: #eaa81c;
+border-radius: 2em;
+}
+.role-prodej {
+background-color: #ef2d38;
+border-radius: 2em;
+}
+.profile p {
+opacity : 0;
+transition : opacity 300ms linear, transform 300ms ease-in-out;
+}
+.profile:focus {
+outline : 0.5rem solid white;
+outline-offset : -0.5rem;
+}
+.profile:hover :is(h2, p), .profile:focus :is(h2, p) {
+transform : none;
+}
+.profile:hover::after, .profile:focus::after, .profile:hover::before, .profile:focus::before {
+opacity : 0.7;
+}
+.profile:hover p, .profile:focus p {
+opacity : 1;
+transition-delay : 200ms;
+}
+.profile:hover img, .profile:focus img {
+filter : grayscale(0);
+background-color: rgb(0, 0, 0, 0.30);
+}
+.header {
+position : relative;
+min-height : 100vh;
+display : flex;
+flex-direction : column;
+align-items : center;
+justify-content : center;
+text-align : center;
+overflow : hidden;
+}
+.header::before {
+content : "";
+position : absolute;
+margin : 0;
+padding : 0;
+width : 100%;
+height : 100%;
+background : rgb(0, 0, 0, 0.80);
+}
+#o-nas {
+position : relative;
+min-height : 100vh;
+display : flex;
+flex-direction : column;
+align-items : center;
+justify-content : center;
+text-align : center;
+overflow : hidden;
+background-color : #131212;
+}
+#kontakt {
+position : relative;
+min-height : 50vh;
+display : flex;
+flex-direction : column;
+align-items : center;
+justify-content : center;
+text-align : center;
+overflow : hidden;
+background-color : #fff;
+}
+*, *::before, *::after {
+box-sizing : border-box;
+}
+:root {
+--color-1 : #6bc2cc;
+--color-2 : #66c430;
+--color-3 : #a352af;
+--color-4 : #eaa81c;
+--color-5 : #ef2d38;
+--color-5-dark : #c2272f;
+--background : #131212;
+--shade : rgb(0, 0, 0, 0.80);
+--nav-shade : rgb(0, 0, 0, 0.30);
+--white : #fff;
+}
+* {
+margin : 0;
+padding : 0;
+text-decoration : none;
+list-style : none;
+}
+.kontakt-info {
+display : grid;
+padding : 3.5em;
+}
+.fotka-od {
+display : grid;
+font-weight : 500;
+flex : 1;
+grid-template-columns : repeat(2,1fr);
+}
+.fotka-od img {
+width : 15em;
+display: block;
+margin-left: auto;
+margin-right: auto;
+}
+.ulice-kontakty {
+display : grid;
+flex : 1;
+grid-template-columns : repeat(2,1fr);
+}
+.nas-tym {
+color : #fff;
+margin : 5em;
+padding : 0;
+}
+.end {
+margin-top : 5em;
+display : grid;
+transition: transform 0.3s ease;
+position: relative;
+}
+.end i {
+color : #ef2d38;
+}
+.end a {
+font-weight : 900;
+color : #ef2d38;
+transition: transform 0.3s ease;
+display: inline-block;
+}
+.end a:hover {
+transform : scaleX(1);
+transition : transform 0.3s;
+animation : pulse;
+animation-duration : 2s;
+color : #c2272f;
+}
+.nas-tym h1 {
+color : #6bc2cc;
+text-transform : uppercase;
+font-size : 3em;
+font-weight : 900;
+margin-bottom : 10px;
+}
+.nadpis-o-nas {
+color : #fff;
+margin : 4em;
+margin-bottom : 0;
+padding : 0;
+}
+.nadpis-o-nas h1 {
+color : #6bc2cc;
+text-transform : uppercase;
+font-size : 3.5em;
+font-weight : 900;
+margin : 0 auto;
+}
+.nadpis-o-nas p {
+max-width : 1100px;
+font-size : 1.55em;
+font-weight : 400;
+margin : 0 auto;
+text-transform : lowercase;
+text-align : justify;
+margin-bottom : 1.5em;
+}
+.nadpis-onas img {
+min-width : 10em;
+min-height : 5em;
+}
+.snd {
+position : absolute;
+top : 50%;
+left : 50%;
+transform : translate(-50%,-50%);
+}
+.snd h1 {
+font-size : 6.7rem;
+font-weight : 900;
+text-transform : uppercase;
+letter-spacing : 0.05rem;
+color : #fff;
+animation : fadeInDown;
+animation-duration : 3s;
+text-align : center;
+}
+.snd h3 {
+color : #fff;
+font-size : 1.45rem;
+font-weight : 700;
+text-transform : uppercase;
+letter-spacing : 0.15rem;
+text-align : center;
+cursor : default;
+animation : fadeIn;
+animation-duration : 4s;
+}
+.snd p {
+color : #ef2d38;
+font-size : 1.15rem;
+font-weight : 700;
+text-transform : uppercase;
+letter-spacing : 0.15rem;
+text-align : center;
+cursor : default;
+animation : fadeInUp;
+animation-duration : 3s;
+}
+.header .arrow-down {
+position : absolute;
+top : 95%;
+left : 49%;
+transform : translate(-50%,-50%);
+color : #ef2d38;
+font-size : 1.6rem;
+font-weight : 700;
+animation-duration : 2s;
+animation-iteration-count : infinite;
+}
+.arrow-down a {
+color : #ef2d38;
+}
+.bounce {
+animation-name : bounce;
+animation-timing-function : ease;
+}
+@keyframes bounce {
+0% {
+transform : translateY(0);
+}
+50% {
+transform : translateY(-30px);
+}
+100% {
+transform : translateY(0);
+}
+}
+.nav {
+position : fixed;
+width : 100%;
+top : 0;
+right : 0;
+z-index : 1000;
+display : flex;
+align-items : center;
+justify-content : space-between;
+padding : 10px 15%;
+background : transparent;
+transition : all 0.50s ease;
+text-transform : uppercase;
+background-color : rgb(0, 0, 0, 0.30);
+}
+.nav--hidden {
+transform : translateY(calc(-1 * var(--nav-height)));
+box-shadow : none;
+}
+.logo {
+display : flex;
+align-content : center;
+align-items : center;
+}
+.logo img {
+height : 55px;
+margin : 10px;
+animation : zoomIn;
+animation-duration : 2s;
+}
+.nav-list {
+display : flex;
+}
+.nav-list p {
+margin : 0 2px;
+padding : 5px 10px;
+color : #FFF;
+transition : all 0.50s ease;
+font-size : 1.2rem;
+font-weight : 700;
+text-transform : uppercase;
+letter-spacing : 0.15rem;
+}
+.navlist .onas {
+color : #6bc2cc;
+}
+.nav-list .onas:hover {
+color : #6bc2cc;
+transform : scaleX(1);
+transition : transform 0.3s;
+animation : pulse;
+animation-duration : 2s;
+}
+.nav-list .brozura:hover {
+color : #66c430;
+transform : scaleX(1);
+transition : transform 0.3s;
+animation : pulse;
+animation-duration : 2s;
+}
+.nav-list .texty:hover {
+color : #a352af;
+transform : scaleX(1);
+transition : transform 0.3s;
+animation : pulse;
+animation-duration : 2s;
+}
+.nav-list .kontakt:hover {
+color : #eaa81c;
+transform : scaleX(1);
+transition : transform 0.3s;
+animation : pulse;
+animation-duration : 2s;
+}
+.btn {
+display : inline-block;
+padding : 12px 30px;
+color : #FFF;
+background : #ef2d38;
+border-radius : 30px;
+border : transparent solid 2px;
+transition : all 0.40s ease;
+font-size : 0.95rem;
+font-weight : 600;
+text-transform : uppercase;
+letter-spacing : 0.15rem;
+animation : zoomInDown;
+animation-duration : 1.5s;
+}
+.btn:hover {
+border : #ef2d38 solid 2px;
+background : transparent;
+color : #ef2d38;
+}
+#menu-icon {
+color : #FFF;
+font-size : 38px;
+z-index : 10001;
+cursor : pointer;
+display : none;
+}
+@media (max-width: 1350px) {
+nav {
+padding : 20px 5%;
+}
+}
+@media (max-width: 950px) {
+.logo {
+font-size : 30px;
+}
+.btn {
+padding : 9px 27px;
+}
+}
+@media (max-width: 860px) {
+#menu-icon {
+display : block;
+}
+.header {
+background-position : center;
+}
+.snd h1 {
+font-size : 6em;
+}
+.snd h3 {
+font-size : 1.20em;
+}
+.snd p {
+font-size : 1em;
+min-width : 4em;
+}
+.nav-list {
+position : absolute;
+top : -800px;
+left : 0;
+right : 0;
+display : flex;
+flex-direction : column;
+background : #131212;
+text-align : left;
+transition : all 0.50s ease;
+}
+.nav-list .onas {
+color : #6bc2cc;
+padding : 1rem;
+margin : 1rem;
+border-left : 2px solid #6bc2cc;
+display : block;
+}
+.nav-list .brozura {
+color : #66c430;
+padding : 1rem;
+margin : 1rem;
+border-left : 2px solid #66c430;
+display : block;
+}
+.nav-list .texty {
+color : #a352af;
+padding : 1rem;
+margin : 1rem;
+border-left : 2px solid #a352af;
+display : block;
+}
+.nav-list .kontakt {
+color : #eaa81c;
+padding : 1rem;
+margin : 1rem;
+border-left : 2px solid #eaa81c;
+display : block;
+}
+.nav-list a:hover {
+background : #FFF;
+color : #4250ce;
+}
+.nav-list.open {
+top : 100%;
+}
+.nadpis-o-nas h1 {
+font-size: 2em;
+}
+.nadpis-o-nas img {
+width: 300px;    
+}
+.nadpis-o-nas p {
+max-width: 350px;
+text-align: center;
+font-size: 1.1em;
+}
+.nas-tym h1 {
+font-size: 2em
+}
+.oddeleni-vedeni {
+font-size: 1.7em;
+}
+.oddeleni-marketing {
+font-size: 1.7em;
+}
+.oddeleni-finance {
+font-size: 1.7em;
+}
+.oddeleni-prodej {
+font-size: 1.7em;
+}
+.team {
+width: 300px;
+}
+.kontakt-info {
+padding: 1.2em;
+font-size: 0.95em;
+}
+.fotka-od {
+grid-template-columns: 1fr;
+text-align: center;
+margin-bottom: 1.5em;
+}
+.ulice {
+grid-template-columns: 1fr;
+text-align: center;  
+padding: 1.2em;  
+}
+.fotka-od img {
+display: block;
+margin-left: auto;
+margin-right: auto;
+}
+.ulice-kontakty {
+grid-template-columns: 1fr;
+text-align: center;
+margin-bottom: 1.5em;
+}
+.end {
+margin-top: 1.5em;
+}
+.end h1 {
+text-align: center;
+}
+.logo img {
+height: 40px;
+}
+.btn {
+padding: 10px 25px;
+font-size: 0.9rem;
+}
+}
+@media only screen and (max-width: 500px) { 
+html {
+font-size: 15px;
+}
+.kontakt-info {
+padding: 1em;
+}
+}
+.animated {
+animation-duration : 1s;
+animation-fill-mode : both;
+}
+.animated.infinite {
+animation-iteration-count : infinite;
+}
+.animated.hinge {
+animation-duration : 2s;
+}
+.animated.flipOutX, .animated.flipOutY, .animated.bounceIn, .animated.bounceOut {
+animation-duration : 0.75s;
+}
